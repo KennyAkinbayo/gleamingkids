@@ -1,6 +1,6 @@
 # GleamingKids
 
-**A children's learning platform for coding, mathematics, brainstorming, and more.**
+**A children's learning platform for coding, mathematics, brainstorming, and other interactive learning areas, with a parent dashboard and child-focused learning experience.**
 
 GleamingKids is a web application being built to help children learn through coding, mathematics, brainstorming, and other interactive learning areas, while giving parents a clean, organized dashboard and children a playful, engaging learning experience.
 
