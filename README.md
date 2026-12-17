@@ -1,16 +1,146 @@
-# React + Vite
+# GleamingKids
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**A children's learning platform for coding, mathematics, brainstorming, and more.**
 
-Currently, two official plugins are available:
+GleamingKids is a web application being built to help children learn through coding, mathematics, brainstorming, and other interactive learning areas, while giving parents a clean, organized dashboard and children a playful, engaging learning experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository contains the **React frontend** for the platform. Backend services are maintained separately.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Project Goals
 
-## Expanding the ESLint configuration
+GleamingKids is designed around two connected experiences. These are the goals for the platform, which is still in development.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 👨‍👩‍👧 Parent Experience
+
+- Parent account registration and login
+- Parent dashboard
+- Child account/profile management
+- Learning progress visibility
+- Account and security settings
+- Clean, modern interface designed for adults
+
+### 🧒 Child Learning Experience
+
+- Child-friendly learning interface
+- Coding section
+- Mathematics section
+- Brainstorming section
+- Interactive educational activities
+- Engaging navigation and visual design
+- Age-appropriate learning experiences
+- Progress-oriented learning structure
+
+---
+
+## 🛠️ Technology Stack
+
+| Area | Technology |
+| --- | --- |
+| Frontend | React |
+| Build Tool | Vite |
+| Language | JavaScript |
+| Styling | CSS |
+| API Communication | REST APIs |
+| Backend | Node.js / Express — maintained separately |
+| Database | PostgreSQL / Prisma — backend |
+| Authentication | JWT / HTTP-only cookies — backend |
+| Password Security | Argon2 — backend |
+
+---
+
+## 🏗️ Architecture
+
+GleamingKids follows a frontend/API architecture.
+
+```text
+React / Vite Frontend
+        │
+        │ REST APIs
+        ▼
+Node.js / Express Backend
+        │
+        ├── PostgreSQL
+        ├── Prisma
+        ├── Authentication
+        ├── JWT / HTTP-only cookies
+        └── Argon2 password hashing
+```
+
+The frontend focuses on the user experience, navigation, forms, dashboards, and learning interfaces, while authentication, authorization, business logic, and data persistence are handled by backend services.
+
+---
+
+## ▶️ Getting Started
+
+```bash
+git clone https://github.com/KennyAkinbayo/gleamingkids.git
+cd gleamingkids
+npm install
+npm run dev
+```
+
+> Features that rely on accounts or saved data require the separate backend.
+
+---
+
+## 🔐 Authentication & Security
+
+Backend authentication foundations currently include:
+
+- Parent registration
+- Input validation
+- Argon2 password hashing
+- Duplicate-account handling
+- Restrictions on client-supplied roles
+- Login credential verification
+- JWT utilities
+- HTTP-only cookie handling
+
+Additional authorization and end-to-end integration work is ongoing.
+
+---
+
+## 🎨 Product Design
+
+GleamingKids uses two distinct visual experiences:
+
+- A **modern, premium parent dashboard** with a clean SaaS-style interface
+- A more **playful and child-friendly learning environment** for children
+
+The goal is to make the product feel professional and trustworthy for parents while remaining engaging for young learners.
+
+---
+
+## 🧑🏾‍💻 My Role
+
+I am designing and developing GleamingKids end-to-end, including:
+
+- Product planning and UX decisions
+- Frontend architecture
+- React development
+- UI implementation
+- Navigation and forms
+- Backend architecture
+- REST API development
+- PostgreSQL / Prisma data modeling
+- Authentication and security workflows
+- Testing, debugging, and ongoing development
+
+---
+
+## 🚧 Development Status
+
+GleamingKids is currently under active development.
+
+The frontend foundation, parent-facing experience, authentication architecture, and backend services are being developed incrementally as the platform moves toward a complete end-to-end learning experience.
+
+---
+
+## 👨🏾‍💻 Developer
+
+**Kehinde Akinola**
+
+GitHub: https://github.com/KennyAkinbayo  
+LinkedIn: https://www.linkedin.com/in/kehindeakinola
