@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   GraduationCap,
   Mail,
@@ -8,29 +8,49 @@ import {
   EyeOff,
   ArrowRight,
 } from "lucide-react";
+import { apiRequest } from "../services/api";
+import { useAuth } from "../context/AuthContext";
 
 export default function Login() {
+  const { setUser } = useAuth();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
+ 
+const handleSubmit = async (event) => {
+  event.preventDefault();
 
-    setError("");
-    setMessage("");
+  setError("");
+  setMessage("");
 
-    if (!email.trim() || !password) {
-      setError("Please enter your email and password.");
-      return;
-    }
+  if (!email.trim() || !password) {
+    setError("Please enter your email and password.");
+    return;
+  }
 
-    setMessage(
-      "Authentication will be available once the backend is connected."
-    );
-  };
+  try {
+    const result = await apiRequest("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({
+        email: email.trim(),
+        password,
+      }),
+    });
+
+  if (result.success) {
+  const session = await apiRequest("/auth/me");
+  setUser(session.data);
+  navigate("/dashboard", { replace: true });
+}
+  } catch (error) {
+    setError(error.message);
+  }
+};
+
 
   return (
     <main className="min-h-[80vh] bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center px-6 py-16">

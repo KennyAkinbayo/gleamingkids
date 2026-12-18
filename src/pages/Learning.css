@@ -1,0 +1,61 @@
+/* All rules are limited to the GleamingKids Learning page. */
+.gk-learning{font-family:inherit;background:#f1f3ff;color:#17134d;min-height:100vh}
+.gk-learning *{box-sizing:border-box}
+.gk-learning__hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(112deg,#883ff1 0%,#5b2cda 49%,#1675f4 100%);color:#fff}
+.gk-learning__hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 5% 0%,#ffffff25 0 13%,transparent 14%),radial-gradient(circle at 65% 125%,#ffffff20 0 20%,transparent 21%);pointer-events:none}
+.gk-learning__hero-inner{position:relative;max-width:1500px;margin:auto;min-height:340px;padding:28px 32px;display:grid;grid-template-columns:minmax(190px,260px) minmax(300px,1fr) minmax(270px,315px);align-items:center;gap:25px}
+.gk-learning__kid{height:292px;align-self:end;overflow:hidden;border-radius:24px 24px 0 0;position:relative;z-index:1}
+.gk-learning__kid img{width:100%;height:100%;object-fit:cover;object-position:center}
+.gk-learning__hero-copy{position:relative;z-index:2;max-width:650px}
+.gk-learning__greeting{font-size:20px;font-weight:800;margin:0 0 12px}
+.gk-learning__hero-copy h1{color:#fff;font-size:clamp(30px,3.15vw,49px);font-weight:900;line-height:1.14;letter-spacing:-.025em;margin:0 0 18px}
+.gk-learning__hero-copy>p:last-child{font-size:18px;line-height:1.5;max-width:500px;margin:0;color:#f7f3ff}
+.gk-learning__rocket{position:absolute;width:165px;height:190px;object-fit:contain;right:315px;bottom:-5px;opacity:.95;pointer-events:none;z-index:1}
+.gk-learning__progress{position:relative;z-index:3;background:#f9faff;color:#17134d;border-radius:27px;padding:24px 23px;box-shadow:0 15px 35px #21106a35}
+.gk-learning__progress h2{font-size:20px;font-weight:900;margin:0 0 18px}
+.gk-learning__progress-main{display:flex;align-items:center;gap:16px}
+.gk-learning__ring{width:108px;height:108px;flex-shrink:0;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#14c4b9 var(--gk-progress),#d4e2ff 0)}
+.gk-learning__ring span{display:grid;place-items:center;width:79px;height:79px;border-radius:50%;background:#f9faff;font-size:27px;font-weight:900}
+.gk-learning__progress-label{font-size:14px;line-height:1.6}
+.gk-learning__progress-label strong{display:block;font-size:22px}
+.gk-learning__bar{height:12px;background:#cdd9f4;border-radius:99px;overflow:hidden}
+.gk-learning__bar>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#4268ff,#6725ea)}
+.gk-learning__progress>.gk-learning__bar{margin-top:20px}
+.gk-learning__continue{margin-top:18px;border-radius:99px;padding:12px 16px;display:flex;align-items:center;justify-content:center;gap:9px;background:#6223e8;color:white;font-weight:850}
+.gk-learning small{display:block;color:#68708c;font-size:11px;margin-top:9px;text-align:center}
+.gk-learning__content{max-width:1500px;margin:auto;padding:27px 30px 56px}
+.gk-learning__section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.gk-learning__section-head h2,.gk-learning__panel h2{display:flex;align-items:center;gap:12px;font-size:clamp(23px,2.3vw,32px);font-weight:900;line-height:1.2;margin:0}
+.gk-learning__section-head h2 svg{color:#6728e8;flex-shrink:0}
+.gk-learning__age{display:flex;align-items:center;gap:8px;background:#e3d3ff;color:#4720a3;padding:10px 19px;border-radius:99px;font-weight:800}
+.gk-learning__subjects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.gk-learning__subject{overflow:hidden;border-radius:27px;border:3px solid #fff;box-shadow:0 8px 22px #24206b22;display:flex;flex-direction:column}
+.gk-learning__subject>img{width:100%;height:150px;object-fit:cover;display:block}
+.gk-learning__subject-body{padding:12px 18px 17px;display:flex;flex:1;flex-direction:column;align-items:center;text-align:center}
+.gk-learning__subject h3{font-size:27px;line-height:1.1;font-weight:900;margin:0 0 10px}
+.gk-learning__subject p{font-size:15px;line-height:1.5;margin:0 0 17px;flex:1}
+.gk-learning__explore{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:99px;color:white;font-size:16px;font-weight:800;padding:12px 8px}
+.gk-learning__subject--math{background:#eaf4ff}.gk-learning__subject--math h3{color:#1452ca}.gk-learning__subject--math .gk-learning__explore{background:#1262f3}
+.gk-learning__subject--coding{background:#f3eaff}.gk-learning__subject--coding h3{color:#4e1cb3}.gk-learning__subject--coding .gk-learning__explore{background:#6422e8}
+.gk-learning__subject--brain{background:#e9faec}.gk-learning__subject--brain h3{color:#096c35}.gk-learning__subject--brain .gk-learning__explore{background:#09a829}
+.gk-learning__subject--science{background:#fff0e3}.gk-learning__subject--science h3{color:#9a2b0d}.gk-learning__subject--science .gk-learning__explore{background:#f56b12}
+.gk-learning__bottom{display:grid;grid-template-columns:1fr 1fr;gap:23px;margin-top:24px}
+.gk-learning__panel{position:relative;overflow:hidden;min-height:225px;background:#ffffffdc;border:1px solid white;border-radius:27px;box-shadow:0 8px 22px #24206b22;padding:23px}
+.gk-learning__panel h2{font-size:25px}
+.gk-learning__badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:23px}
+.gk-learning__badge{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.gk-learning__badge span{width:75px;height:75px;display:grid;place-items:center;background:#e9ddff;border-radius:50%;font-size:37px}
+.gk-learning__badge:nth-child(1) span{background:#fff0bf}.gk-learning__badge:nth-child(3) span{background:#fff0cc}.gk-learning__badge:nth-child(4) span{background:#dfe8ff}
+.gk-learning__badge strong{font-size:13px}
+.gk-learning__goals{position:relative;z-index:1;width:78%;margin-top:18px}
+.gk-learning__goal{display:flex;align-items:center;gap:12px;background:#e9edff;border-radius:10px;margin:7px 0;padding:8px 10px;font-size:13px;font-weight:700}
+.gk-learning__goal>span{height:21px;width:21px;border:2px solid #a9b6d9;border-radius:5px;background:white;flex-shrink:0}
+.gk-learning__goal>span.is-done{display:grid;place-items:center;background:#08c965;border-color:#08c965;color:white}
+.gk-learning__goal-progress{display:flex;align-items:center;gap:10px;margin-top:13px;font-size:11px;white-space:nowrap}
+.gk-learning__goal-progress .gk-learning__bar{flex:1}
+.gk-learning__goal-progress .gk-learning__bar span{background:#08c965}
+.gk-learning__goal-kid{position:absolute;bottom:0;right:0;width:145px;height:200px;object-fit:cover;object-position:top}
+.gk-learning__panel>small{text-align:left;margin-top:16px}
+@media(max-width:1100px){.gk-learning__hero-inner{grid-template-columns:180px 1fr 270px;padding:25px 20px;gap:15px}.gk-learning__kid{height:260px}.gk-learning__rocket{display:none}.gk-learning__subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.gk-learning__hero-copy h1{font-size:32px}}
+@media(max-width:760px){.gk-learning__hero-inner{grid-template-columns:1fr;padding:28px 20px;gap:24px}.gk-learning__kid{display:none}.gk-learning__hero-copy h1{font-size:34px}.gk-learning__progress{max-width:440px;width:100%}.gk-learning__content{padding:25px 16px 45px}.gk-learning__bottom{grid-template-columns:1fr}.gk-learning__goals{width:80%}}
+@media(max-width:480px){.gk-learning__subjects{grid-template-columns:1fr}.gk-learning__subject>img{height:180px}.gk-learning__section-head h2{font-size:24px}.gk-learning__badges{grid-template-columns:repeat(2,1fr)}.gk-learning__goals{width:100%;padding-bottom:105px}.gk-learning__goal-kid{height:120px;width:100px}.gk-learning__progress-main{gap:10px}}

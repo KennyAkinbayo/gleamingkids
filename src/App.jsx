@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 // Components
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 // Pages
 import Home from "./pages/Home";
@@ -11,11 +12,16 @@ import Books from "./pages/Books";
 import About from "./pages/About";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
 import NotFound from "./pages/NotFound";
+
+import { AuthProvider } from "./context/AuthContext";
+
 
 function App() {
   return (
-    <BrowserRouter>
+    <AuthProvider>
+  <BrowserRouter>
       <div className="min-h-screen flex flex-col">
 
         <Navbar />
@@ -25,7 +31,9 @@ function App() {
 
             <Route path="/" element={<Home />} />
 
-            <Route path="/learning" element={<Learning />} />
+            <Route path="/learning" element={
+              <ProtectedRoute><Learning /></ProtectedRoute>
+            } />
 
             <Route path="/books" element={<Books />} />
 
@@ -35,6 +43,14 @@ function App() {
 
             <Route path="/register" element={<Register />} />
 
+            <Route path="/dashboard" element={
+                  <ProtectedRoute>
+                    <Dashboard />
+                  </ProtectedRoute>}
+                  />
+
+            
+
             <Route path="*" element={<NotFound />} />
 
           </Routes>
@@ -43,7 +59,8 @@ function App() {
         <Footer />
 
       </div>
-    </BrowserRouter>
+      </BrowserRouter>
+     </AuthProvider>
   );
 }
 

@@ -2,16 +2,37 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { GraduationCap, Menu, X } from 'lucide-react'
 
+import { useAuth } from "../context/AuthContext";
+import { apiRequest } from "../services/api";
+import { useNavigate } from "react-router-dom";
+
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
 
-  const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'Learning', path: '/learning' },
-    { name: 'Books', path: '/books' },
-    { name: 'About Us', path: '/about' },
-    { name: 'Sign In', path: '/login' },
-  ]
+  const { user, setUser } = useAuth();
+const navigate = useNavigate();
+
+const handleLogout = async () => {
+  try {
+    await apiRequest("/auth/logout", {
+      method: "POST",
+    });
+
+    setUser(null);
+    setIsOpen(false);
+    navigate("/login");
+  } catch (error) {
+    console.error("Logout failed:", error.message);
+  }
+};
+
+const navLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'Learning', path: '/learning' },
+  { name: 'Books', path: '/books' },
+  { name: 'About Us', path: '/about' },
+  ...(!user ? [{ name: 'Sign In', path: '/login' }] : []),
+]
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
@@ -40,12 +61,22 @@ function Navbar() {
               </Link>
             ))}
 
-            <Link
-              to="/register"
-              className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
-            >
-              Get Started
-            </Link>
+            {user ? (
+  <button
+    type="button"
+    onClick={handleLogout}
+    className="bg-red-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-red-700 transition"
+  >
+    Logout
+  </button>
+) : (
+  <Link
+    to="/register"
+    className="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition"
+  >
+    Get Started
+  </Link>
+)}
           </div>
 
           {/* Mobile menu button */}
@@ -75,13 +106,23 @@ function Navbar() {
               </Link>
             ))}
 
-            <Link
-              to="/register"
-              onClick={() => setIsOpen(false)}
-              className="bg-blue-600 text-white px-6 py-3 rounded-xl text-center font-semibold"
-            >
-              Get Started
-            </Link>
+           {user ? (
+  <button
+    type="button"
+    onClick={handleLogout}
+    className="bg-red-600 text-white px-6 py-3 rounded-xl text-center font-semibold"
+  >
+    Logout
+  </button>
+) : (
+  <Link
+    to="/register"
+    onClick={() => setIsOpen(false)}
+    className="bg-blue-600 text-white px-6 py-3 rounded-xl text-center font-semibold"
+  >
+    Get Started
+  </Link>
+)}
           </div>
         )}
 
