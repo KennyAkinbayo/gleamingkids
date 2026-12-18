@@ -181,8 +181,14 @@ const startedLessons = lessonProgress.filter(
               <div className="gk-learning__subject-body">
                 <h3>{subject.name}</h3>
                 <p>{subject.description}</p>
-                <div className="gk-learning__explore">Explore Course <ArrowRight size={18} /></div>
-                <small>Static preview</small>
+                {subject.name === "Mathematics" ? (
+                  <button type="button" className="gk-learning__explore"
+                    onClick={() => navigate("/learning/mathematics", { state: { childId, childName } })}>
+                    Explore Course <ArrowRight size={18} />
+                  </button>
+                ) : (
+                  <div className="gk-learning__explore" aria-disabled="true">Coming Soon</div>
+                )}
               </div>
             </article>
           ))}

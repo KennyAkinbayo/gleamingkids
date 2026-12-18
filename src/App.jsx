@@ -8,6 +8,8 @@ import ProtectedRoute from "./components/ProtectedRoute";
 // Pages
 import Home from "./pages/Home";
 import Learning from "./pages/Learning";
+import MathematicsLessons from "./pages/MathematicsLessons";
+import MathematicsQuestions from "./pages/MathematicsQuestions";
 import Books from "./pages/Books";
 import About from "./pages/About";
 import Login from "./pages/Login";
@@ -33,6 +35,14 @@ function App() {
 
             <Route path="/learning" element={
               <ProtectedRoute><Learning /></ProtectedRoute>
+            } />
+
+            <Route path="/learning/mathematics" element={
+              <ProtectedRoute><MathematicsLessons /></ProtectedRoute>
+            } />
+
+            <Route path="/learning/mathematics/:lessonId" element={
+              <ProtectedRoute><MathematicsQuestions /></ProtectedRoute>
             } />
 
             <Route path="/books" element={<Books />} />

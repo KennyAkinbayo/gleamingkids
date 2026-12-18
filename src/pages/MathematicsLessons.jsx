@@ -1,0 +1,87 @@
+import { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowLeft, BookOpen, Calculator, CheckCircle2 } from "lucide-react";
+import { apiRequest } from "../services/api";
+import "./MathematicsLessons.css";
+
+export default function MathematicsLessons() {
+  const { state } = useLocation();
+  const navigate = useNavigate();
+  const childId = state?.childId;
+  const childName = state?.childName;
+  const [topics, setTopics] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    if (!childId) {
+      navigate("/dashboard", { replace: true });
+      return;
+    }
+    let active = true;
+    async function loadLessons() {
+      setLoading(true);
+      try {
+        const response = await apiRequest(
+          `/subjects/mathematics/lessons?childId=${encodeURIComponent(childId)}`
+        );
+        if (!response.success || !Array.isArray(response.data?.topics)) {
+          throw new Error("Unable to load Mathematics lessons.");
+        }
+        if (active) setTopics(response.data.topics);
+      } catch (err) {
+        if (active) setError(err.message || "Unable to load Mathematics lessons.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    loadLessons();
+    return () => { active = false; };
+  }, [childId, navigate]);
+
+  if (!childId) return null;
+  return (
+    <main className="gk-math">
+      <div className="gk-math__container">
+        <Link className="gk-math__back" to="/learning" state={{ childId, childName }}>
+          <ArrowLeft size={18} /> Back to Learning
+        </Link>
+        <header className="gk-math__hero">
+          <span className="gk-math__eyebrow"><Calculator size={19} /> MATHEMATICS</span>
+          <h1>Explore Mathematics</h1>
+          <p>Build your number skills one fun lesson at a time{childName ? `, ${childName}` : ""}!</p>
+        </header>
+        {loading && <p role="status" className="gk-math__notice">Loading lessons...</p>}
+        {error && <p role="alert" className="gk-math__notice gk-math__error">{error}</p>}
+        {!loading && !error && topics.length === 0 && <p className="gk-math__notice">No lessons are available yet.</p>}
+        {!loading && !error && topics.map(topic => (
+          <section key={topic.id} className="gk-math__topic" aria-labelledby={`topic-${topic.id}`}>
+            <h2 id={`topic-${topic.id}`}><BookOpen size={24} /> {topic.title}</h2>
+            <div className="gk-math__lessons">
+              {topic.lessons?.map(lesson => {
+                const score = Math.min(100, Math.max(0, Number(lesson.score) || 0));
+                const completed = lesson.status === "COMPLETED";
+                return (
+                  <article key={lesson.id} className="gk-math__lesson">
+                    <div className="gk-math__lesson-top">
+                      <span className="gk-math__pill">Ages {lesson.minAge}–{lesson.maxAge}</span>
+                      <span className="gk-math__status">{completed ? <CheckCircle2 size={16} /> : null}{completed ? "Completed" : lesson.status === "IN_PROGRESS" ? "In progress" : "Not started"}</span>
+                    </div>
+                    <h3>{lesson.title}</h3>
+                    <p>{lesson.description}</p>
+                    <span className="gk-math__questions">{lesson.activityCount} questions</span>
+                    <div className="gk-math__progress-head"><span>Progress</span><strong>{score}%</strong></div>
+                    <div className="gk-math__track" role="progressbar" aria-label={`${lesson.title} progress`} aria-valuenow={score} aria-valuemin={0} aria-valuemax={100}>
+                      <div style={{ width: `${score}%` }} />
+                    </div>
+                    <Link className="gk-math__start" to={`/learning/mathematics/${lesson.id}`} state={{ childId, childName }}>{completed ? "Review Lesson" : lesson.status === "IN_PROGRESS" ? "Continue Lesson" : "Start Lesson"} →</Link>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        ))}
+      </div>
+    </main>
+  );
+}
