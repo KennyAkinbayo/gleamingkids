@@ -181,9 +181,16 @@ const startedLessons = lessonProgress.filter(
               <div className="gk-learning__subject-body">
                 <h3>{subject.name}</h3>
                 <p>{subject.description}</p>
-                {["Mathematics", "Coding"].includes(subject.name) ? (
+                {["Mathematics", "Coding", "Brain Games"].includes(subject.name) ? (
                   <button type="button" className="gk-learning__explore"
-                    onClick={() => navigate(subject.name === "Coding" ? "/learning/coding" : "/learning/mathematics", { state: { childId, childName } })}>
+                   onClick={() => navigate(
+  subject.name === "Coding"
+    ? "/learning/coding"
+    : subject.name === "Brain Games"
+      ? "/learning/brain-games"
+      : "/learning/mathematics",
+  { state: { childId, childName } }
+)}>
                     Explore Course <ArrowRight size={18} />
                   </button>
                 ) : (

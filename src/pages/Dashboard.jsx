@@ -47,7 +47,7 @@ export default function Dashboard() {
   useEffect(() => {
     if (loading || error || children.length === 0) return;
     let active = true;
-    const subjects = ["mathematics", "coding"];
+    const subjects = ["mathematics", "coding", "brain-games"];
     async function loadProgress() {
       const updates = {};
       await Promise.all(children.map(async (child) => {
@@ -190,6 +190,7 @@ export default function Dashboard() {
         .gk-progress-fill{height:100%;border-radius:999px;transition:width .3s ease}
         .gk-progress-fill.mathematics{background:#6b5bd2}
         .gk-progress-fill.coding{background:#3797d3}
+        .gk-progress-fill.brain-games{background:#e39b46}
         .gk-progress-note{margin-top:6px;font-size:12px;line-height:1.4;color:#7c829a}
         .gk-start{display:block;width:100%;border:0;border-radius:11px;background:#6658cb;color:white;font-size:15px;font-weight:750;padding:14px;cursor:default}
         .gk-actions{display:flex;justify-content:center;gap:22px;margin-top:17px}
@@ -240,9 +241,9 @@ export default function Dashboard() {
                   <div className="gk-avatar" style={{background: index % 2 === 0 ? "#e5d9ff" : "#d5eafb"}} aria-hidden="true">{(child.firstName || "?").trim().charAt(0).toUpperCase()}</div>
                   <div><h3 className="gk-name">{child.firstName}</h3><p className="gk-age">{child.age == null ? "Age not specified" : `Age ${child.age}`}</p></div>
                 </div>
-                <div className="gk-subject">✦ Coding · Mathematics</div>
+                <div className="gk-subject">✦ Coding · Mathematics · Brain Games</div>
                 <div className="gk-progress" aria-label={`${child.firstName}'s learning progress`}>
-                  {[["mathematics", "Mathematics"], ["coding", "Coding"]].map(([slug, label]) => {
+                  {[["mathematics", "Mathematics"], ["coding", "Coding"], ["brain-games", "Brain Games"]].map(([slug, label]) => {
                     const progress = learningProgress[child.id]?.[slug];
                     return <div key={slug}>
                       <div className="gk-progress-row"><span>{label}</span><span>{!progress ? "Loading…" : progress.error ? "Unavailable" : progress.total === 0 ? "No lessons yet" : `${progress.percent}%`}</span></div>

@@ -14,6 +14,9 @@ import MathematicsPractice from "./pages/MathematicsPractice";
 import CodingLessons from "./pages/CodingLessons";
 import CodingQuestions from "./pages/CodingQuestions";
 import CodingPractice from "./pages/CodingPractice";
+import BrainGamesLessons from "./pages/BrainGamesLessons";
+import BrainGamesQuestions from "./pages/BrainGamesQuestions";
+import BrainGamesPractice from "./pages/BrainGamesPractice";
 import Books from "./pages/Books";
 import About from "./pages/About";
 import Login from "./pages/Login";
@@ -56,6 +59,18 @@ function App() {
             <Route path="/learning/coding" element={
               <ProtectedRoute><CodingLessons /></ProtectedRoute>
             } />
+            
+            <Route path="/learning/brain-games" element={
+  <ProtectedRoute><BrainGamesLessons /></ProtectedRoute>
+} />
+
+<Route path="/learning/brain-games/:lessonId" element={
+  <ProtectedRoute><BrainGamesQuestions /></ProtectedRoute>
+} /> 
+    <Route path="/learning/brain-games/:lessonId/practice" element={
+  <ProtectedRoute><BrainGamesPractice /></ProtectedRoute>
+} />
+
             <Route path="/learning/coding/:lessonId" element={
               <ProtectedRoute><CodingQuestions /></ProtectedRoute>
             } />
