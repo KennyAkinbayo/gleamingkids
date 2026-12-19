@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, BookOpen, Code2, CheckCircle2 } from "lucide-react";
 import { apiRequest } from "../services/api";
+import "./MathematicsLessons.css";
  
 
 export default function CodingLessons() {
@@ -47,7 +48,7 @@ export default function CodingLessons() {
           <ArrowLeft size={18} /> Back to Learning
         </Link>
         <header className="gk-math__hero">
-          <span className="gk-math__eyebrow"><Code2 size={19} /> MATHEMATICS</span>
+          <span className="gk-math__eyebrow"><Code2 size={19} /> CODING</span>
           <h1>Explore Coding</h1>
           <p>Learn to give a computer instructions, one step at a time{childName ? `, ${childName}` : ""}!</p>
         </header>

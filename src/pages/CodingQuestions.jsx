@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { apiRequest } from "../services/api";
+import "./MathematicsQuestions.css";
  
 
 export default function CodingQuestions() {
@@ -60,7 +61,7 @@ export default function CodingQuestions() {
   }
   return <main className="gk-questions"><div className="gk-questions__wrap">
     <Link to="/learning/coding" state={{ childId, childName }}>← Back to Coding</Link>
-    <header><span>MATHEMATICS</span><h1>{data?.lesson.title || "Lesson Questions"}</h1><p>Practice one question at a time.</p></header>
+    <header><span>CODING</span><h1>{data?.lesson.title || "Lesson Questions"}</h1><p>Practice one question at a time.</p></header>
     {error && <p role="alert" className="gk-questions__error">{error}</p>}
     {!data && !error && <p>Loading questions...</p>}
     {data && questions.length === 0 && <p>No questions are available yet.</p>}
