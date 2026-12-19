@@ -13,6 +13,7 @@ export default function CodingLessons() {
   const [topics, setTopics] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     if (!childId) {
@@ -22,6 +23,8 @@ export default function CodingLessons() {
     let active = true;
     async function loadLessons() {
       setLoading(true);
+      setError("");
+      setTopics([]);
       try {
         const response = await apiRequest(
           `/subjects/coding/lessons?childId=${encodeURIComponent(childId)}`
@@ -38,7 +41,7 @@ export default function CodingLessons() {
     }
     loadLessons();
     return () => { active = false; };
-  }, [childId, navigate]);
+  }, [childId, navigate, retryCount]);
 
   if (!childId) return null;
   return (
@@ -52,10 +55,15 @@ export default function CodingLessons() {
           <h1>Explore Coding</h1>
           <p>Learn to give a computer instructions, one step at a time{childName ? `, ${childName}` : ""}!</p>
         </header>
-        {loading && <p role="status" className="gk-math__notice">Loading lessons...</p>}
-        {error && <p role="alert" className="gk-math__notice gk-math__error">{error}</p>}
-        {!loading && !error && topics.length === 0 && <p className="gk-math__notice">No lessons are available yet.</p>}
-        {!loading && !error && topics.map(topic => (
+        {loading && <p role="status" className="gk-math__notice">Getting your Coding lessons ready...</p>}
+        {!loading && error && (
+          <div role="alert" className="gk-math__notice gk-math__error">
+            <p>We couldn’t load your Coding lessons. Please try again.</p>
+            <button type="button" onClick={() => setRetryCount(count => count + 1)}>Try Again</button>
+          </div>
+        )}
+        {!loading && !error && (topics.length === 0 || topics.every(topic => !topic.lessons?.length)) && <p className="gk-math__notice">No Coding lessons are available yet. Check back soon!</p>}
+        {!loading && !error && topics.filter(topic => topic.lessons?.length).map(topic => (
           <section key={topic.id} className="gk-math__topic" aria-labelledby={`topic-${topic.id}`}>
             <h2 id={`topic-${topic.id}`}><BookOpen size={24} /> {topic.title}</h2>
             <div className="gk-math__lessons">
@@ -77,6 +85,7 @@ export default function CodingLessons() {
                     </div>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
                       <Link className="gk-math__start" to={`/learning/coding/${lesson.id}`} state={{ childId, childName }}>{completed ? "Review Lesson" : lesson.status === "IN_PROGRESS" ? "Continue Lesson" : "Start Lesson"} →</Link>
+                      <Link className="gk-math__start" to={`/learning/coding/${lesson.id}/practice`} state={{ childId, childName }}>Practice Again →</Link>
                     </div>
                   </article>
                 );

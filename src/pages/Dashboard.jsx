@@ -26,6 +26,7 @@ export default function Dashboard() {
   const [age, setAge] = useState("");
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [learningProgress, setLearningProgress] = useState({});
 
   useEffect(() => {
     let mounted = true;
@@ -42,6 +43,32 @@ export default function Dashboard() {
     loadChildren();
     return () => { mounted = false; };
   }, []);
+
+  useEffect(() => {
+    if (loading || error || children.length === 0) return;
+    let active = true;
+    const subjects = ["mathematics", "coding"];
+    async function loadProgress() {
+      const updates = {};
+      await Promise.all(children.map(async (child) => {
+        const values = await Promise.all(subjects.map(async (slug) => {
+          try {
+            const response = await apiRequest(`/subjects/${slug}/lessons?childId=${encodeURIComponent(child.id)}`);
+            if (!response.success || !Array.isArray(response.data?.topics)) throw new Error("Progress unavailable");
+            const lessons = response.data.topics.flatMap(topic => topic.lessons || []);
+            const completed = lessons.filter(lesson => lesson.status === "COMPLETED").length;
+            return { slug, total: lessons.length, completed, percent: lessons.length ? Math.round(completed / lessons.length * 100) : 0 };
+          } catch {
+            return { slug, error: true };
+          }
+        }));
+        updates[child.id] = Object.fromEntries(values.map(value => [value.slug, value]));
+      }));
+      if (active) setLearningProgress(updates);
+    }
+    loadProgress();
+    return () => { active = false; };
+  }, [children, loading, error]);
 
   useEffect(() => {
     if (!modal) return;
@@ -156,6 +183,14 @@ export default function Dashboard() {
         .gk-name{font-size:22px;font-weight:800;margin:0 0 5px}
         .gk-age{color:#7c829a;font-size:14px;margin:0}
         .gk-subject{background:#f6f4ff;color:#6c61a7;border-radius:10px;padding:12px 14px;font-size:13px;margin:20px 0;font-weight:650}
+        .gk-progress{display:grid;gap:16px;margin:0 0 20px;padding:2px 0 0}
+        .gk-progress-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:13px;font-weight:750;color:#28345b}
+        .gk-progress-row span:last-child{color:#6556ca;font-variant-numeric:tabular-nums}
+        .gk-progress-track{height:9px;width:100%;background:#ebeaf5;border-radius:999px;overflow:hidden}
+        .gk-progress-fill{height:100%;border-radius:999px;transition:width .3s ease}
+        .gk-progress-fill.mathematics{background:#6b5bd2}
+        .gk-progress-fill.coding{background:#3797d3}
+        .gk-progress-note{margin-top:6px;font-size:12px;line-height:1.4;color:#7c829a}
         .gk-start{display:block;width:100%;border:0;border-radius:11px;background:#6658cb;color:white;font-size:15px;font-weight:750;padding:14px;cursor:default}
         .gk-actions{display:flex;justify-content:center;gap:22px;margin-top:17px}
         .gk-actions button{border:0;background:transparent;color:#777f98;font-size:13px;font-weight:700;cursor:default}
@@ -206,6 +241,18 @@ export default function Dashboard() {
                   <div><h3 className="gk-name">{child.firstName}</h3><p className="gk-age">{child.age == null ? "Age not specified" : `Age ${child.age}`}</p></div>
                 </div>
                 <div className="gk-subject">✦ Coding · Mathematics</div>
+                <div className="gk-progress" aria-label={`${child.firstName}'s learning progress`}>
+                  {[["mathematics", "Mathematics"], ["coding", "Coding"]].map(([slug, label]) => {
+                    const progress = learningProgress[child.id]?.[slug];
+                    return <div key={slug}>
+                      <div className="gk-progress-row"><span>{label}</span><span>{!progress ? "Loading…" : progress.error ? "Unavailable" : progress.total === 0 ? "No lessons yet" : `${progress.percent}%`}</span></div>
+                      <div className="gk-progress-track" role="progressbar" aria-label={`${label} progress for ${child.firstName}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress && !progress.error ? progress.percent : undefined}>
+                        <div className={`gk-progress-fill ${slug}`} style={{ width: `${progress && !progress.error ? progress.percent : 0}%` }} />
+                      </div>
+                      {progress && !progress.error && progress.total > 0 && <div className="gk-progress-note">{progress.completed} of {progress.total} lessons completed</div>}
+                    </div>;
+                  })}
+                </div>
                 <button className="gk-start" type="button" onClick={() => startLearning(child)}>Start Learning →</button>
                 <div className="gk-actions">
                   <button type="button" onClick={() => openEdit(child)}>✎ Edit Profile</button>

@@ -13,6 +13,7 @@ import MathematicsQuestions from "./pages/MathematicsQuestions";
 import MathematicsPractice from "./pages/MathematicsPractice";
 import CodingLessons from "./pages/CodingLessons";
 import CodingQuestions from "./pages/CodingQuestions";
+import CodingPractice from "./pages/CodingPractice";
 import Books from "./pages/Books";
 import About from "./pages/About";
 import Login from "./pages/Login";
@@ -57,6 +58,10 @@ function App() {
             } />
             <Route path="/learning/coding/:lessonId" element={
               <ProtectedRoute><CodingQuestions /></ProtectedRoute>
+            } />
+
+            <Route path="/learning/coding/:lessonId/practice" element={
+              <ProtectedRoute><CodingPractice /></ProtectedRoute>
             } />
 
             <Route path="/books" element={<Books />} />
