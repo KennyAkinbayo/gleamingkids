@@ -14,6 +14,7 @@ export default function MathematicsQuestions() {
   const [answer, setAnswer] = useState("");
   const [feedback, setFeedback] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [reviewMode, setReviewMode] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     if (!childId) { navigate("/dashboard", { replace: true }); return; }
@@ -26,6 +27,7 @@ export default function MathematicsQuestions() {
           setData(result.data);
           const next = result.data.questions.findIndex(q => !q.completed);
           setIndex(next === -1 ? 0 : next);
+          setReviewMode(next === -1 && result.data.questions.length > 0);
         }
       } catch (e) { if (active) setError(e.message); }
     })();
@@ -65,7 +67,18 @@ export default function MathematicsQuestions() {
     {data && questions.length > 0 && <section className="gk-questions__card">
       <div className="gk-questions__meta"><span>{done} of {questions.length} completed</span><strong>{Math.round(done / questions.length * 100)}%</strong></div>
       <div className="gk-questions__track"><span style={{ width: `${done / questions.length * 100}%` }} /></div>
-      {allDone ? <div role="status"><h2>🎉 Lesson completed!</h2><p>You've answered every question correctly.</p><Link className="gk-questions__button" to="/learning/mathematics" state={{ childId, childName }}>Return to lessons</Link></div> : <>
+      {allDone && !reviewMode ? <div role="status"><h2>🎉 Lesson completed!</h2><p>You've answered every question correctly.</p><button type="button" className="gk-questions__button" onClick={() => { setIndex(0); setReviewMode(true); }}>Review questions</button> <Link className="gk-questions__button" to="/learning/mathematics" state={{ childId, childName }}>Return to lessons</Link></div> : reviewMode ? <div>
+        <p className="gk-questions__count">Review: Question {index + 1} of {questions.length}</p>
+        <h2>{current.question}</h2>
+        <p>✓ Completed — read-only review</p>
+        <div role="list" aria-label="Answer options">{current.options.map(o => <div role="listitem" key={o.id} className="gk-questions__option"><span>{o.id}. {o.text}</span></div>)}</div>
+        <p>Answers are not shown in this review because the current API does not return saved answer selections.</p>
+        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
+          <button type="button" className="gk-questions__button" disabled={index === 0} onClick={() => setIndex(i => i - 1)}>Previous</button>
+          <button type="button" className="gk-questions__button" disabled={index === questions.length - 1} onClick={() => setIndex(i => i + 1)}>Next</button>
+          <Link className="gk-questions__button" to="/learning/mathematics" state={{ childId, childName }}>Return to lessons</Link>
+        </div>
+      </div> : <>
         <p className="gk-questions__count">Question {index + 1} of {questions.length}</p>
         <h2>{current.question}</h2>
         {current.completed ? <div><p>✓ Already completed</p><button className="gk-questions__button" onClick={nextQuestion}>Next unanswered question</button></div> : <form onSubmit={submit}>

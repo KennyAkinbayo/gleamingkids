@@ -74,7 +74,10 @@ export default function MathematicsLessons() {
                     <div className="gk-math__track" role="progressbar" aria-label={`${lesson.title} progress`} aria-valuenow={score} aria-valuemin={0} aria-valuemax={100}>
                       <div style={{ width: `${score}%` }} />
                     </div>
-                    <Link className="gk-math__start" to={`/learning/mathematics/${lesson.id}`} state={{ childId, childName }}>{completed ? "Review Lesson" : lesson.status === "IN_PROGRESS" ? "Continue Lesson" : "Start Lesson"} →</Link>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
+                      <Link className="gk-math__start" to={`/learning/mathematics/${lesson.id}`} state={{ childId, childName }}>{completed ? "Review Lesson" : lesson.status === "IN_PROGRESS" ? "Continue Lesson" : "Start Lesson"} →</Link>
+                      <Link className="gk-math__start" to={`/learning/mathematics/${lesson.id}/practice`} state={{ childId, childName }}>Practice Again →</Link>
+                    </div>
                   </article>
                 );
               })}
