@@ -73,9 +73,9 @@ export default function MathematicsQuestions() {
         <p>✓ Completed — read-only review</p>
         <div role="list" aria-label="Answer options">{current.options.map(o => <div role="listitem" key={o.id} className="gk-questions__option"><span>{o.id}. {o.text}</span></div>)}</div>
         <p>Answers are not shown in this review because the current API does not return saved answer selections.</p>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginTop: "16px" }}>
-          <button type="button" className="gk-questions__button" disabled={index === 0} onClick={() => setIndex(i => i - 1)}>Previous</button>
-          <button type="button" className="gk-questions__button" disabled={index === questions.length - 1} onClick={() => setIndex(i => i + 1)}>Next</button>
+        <div className="gk-questions__review-actions">
+          <button type="button" className="gk-questions__button gk-questions__review-step" disabled={index === 0} onClick={() => setIndex(i => i - 1)}>Previous</button>
+          <button type="button" className="gk-questions__button gk-questions__review-step" disabled={index === questions.length - 1} onClick={() => setIndex(i => i + 1)}>Next</button>
           <Link className="gk-questions__button" to="/learning/mathematics" state={{ childId, childName }}>Return to lessons</Link>
         </div>
       </div> : <>

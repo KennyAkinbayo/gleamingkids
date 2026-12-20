@@ -175,7 +175,7 @@ export default function Dashboard() {
         .gk-section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:34px 0 18px}
         .gk-section-head h2{font-size:24px;margin:0;font-weight:800;letter-spacing:-.4px}
         .gk-section-head p{margin:6px 0 0;color:#7c829a;font-size:14px}
-        .gk-add{border:0;border-radius:11px;background:#6556ca;color:white;font-weight:750;padding:12px 19px;font-size:14px;cursor:default}
+        .gk-add{border:0;border-radius:11px;background:#6556ca;color:white;font-weight:750;padding:12px 19px;font-size:14px;cursor:default;white-space:nowrap;flex-shrink:0}
         .gk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
         .gk-card{background:white;border:1px solid #e9eaf4;border-radius:22px;padding:26px;box-shadow:0 7px 24px #3537680b}
         .gk-card-top{display:flex;align-items:center;gap:17px}
@@ -202,7 +202,7 @@ export default function Dashboard() {
         .gk-feature h3{font-size:17px;font-weight:800;margin:0 0 5px;color:#17244e}
         .gk-feature p{font-size:13px;color:#58627d;margin:0;line-height:1.5}
         .gk-note{margin:25px 0 0;text-align:center;color:#969bb0;font-size:12px}
-        @media(max-width:700px){.gk-dashboard{padding:24px 14px 40px}.gk-top h1{font-size:24px}.gk-hero{padding:29px 24px;min-height:190px}.gk-hero h2{font-size:26px}.gk-hero-art{display:none}.gk-cards{grid-template-columns:1fr}.gk-features{grid-template-columns:1fr}.gk-section-head h2{font-size:21px}.gk-card{padding:21px}}
+        @media(max-width:700px){.gk-dashboard{padding:24px 14px 40px}.gk-top h1{font-size:24px}.gk-hero{padding:29px 24px;min-height:190px}.gk-hero h2{font-size:26px}.gk-hero-art{display:none}.gk-cards{grid-template-columns:1fr}.gk-features{grid-template-columns:1fr}.gk-section-head h2{font-size:21px}.gk-card{padding:21px}.gk-section-head{gap:10px}.gk-add{padding:11px 12px;font-size:13px}}
         .gk-status{padding:28px 0;text-align:center;color:#64748b}
         .gk-error{color:#b91c1c;font-size:14px;margin:12px 0}
         .gk-empty{padding:26px;text-align:center;background:#fff;border-radius:18px}
