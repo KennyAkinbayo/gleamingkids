@@ -14,15 +14,14 @@ const navigate = useNavigate();
 
 const handleLogout = async () => {
   try {
-    await apiRequest("/auth/logout", {
-      method: "POST",
-    });
-
+    await apiRequest("/auth/logout", { method: "POST" });
+  } catch (error) {
+    console.error("Logout request failed:", error.message);
+  } finally {
+    // Clear stale UI authentication even if the token has expired.
     setUser(null);
     setIsOpen(false);
-    navigate("/login");
-  } catch (error) {
-    console.error("Logout failed:", error.message);
+    navigate("/login", { replace: true });
   }
 };
 
